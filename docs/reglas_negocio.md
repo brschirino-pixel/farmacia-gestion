@@ -21,6 +21,7 @@ Cada regla lleva su **por qué**: la razón de la decisión.
 - Clientes, recetas, obras sociales, medios de pago ni facturación.
 - Venta fraccionada.
 - Usuarios y permisos.
+- Productos de uso hospitalario exclusivo (UHE), porque no se venden en una farmacia comercial.
 
 **Por qué:** un alcance chico permite terminar un sistema que funcione de punta a punta. Lo que queda afuera se puede agregar después sin romper lo que ya existe.
 

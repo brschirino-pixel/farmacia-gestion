@@ -96,8 +96,9 @@ Se diseña todo el modelo ahora y se construye por partes.
 | `laboratorio` | Nombre, activo |
 | `categoria` | Categoría terapéutica |
 | `principio_activo` | Nombre genérico, descripción |
-| `medicamento` | Nombre comercial, forma farmacéutica, vía, contenido del envase, condición de venta, `precio_venta`, `stock_minimo`, `activo`; FK a laboratorio y categoría |
-| `medicamento_principio_activo` | Tabla intermedia N:M con la concentración de cada componente |
+| `forma_farmaceutica` | Comprimido, comprimido recubierto, polvo para suspensión oral… (D4) |
+| `medicamento` | Nombre comercial, vía (`CHECK`), `contenido_cantidad` + `contenido_unidad`, condición de venta (`CHECK`), `numero_certificado` (opcional, sin `UNIQUE`), `precio_venta`, `stock_minimo`, `activo`; FK a laboratorio, categoría y forma farmacéutica |
+| `medicamento_principio_activo` | Tabla intermedia N:M: concentración en columnas (`cantidad`, `unidad`, `por_cantidad`, `por_unidad`) y `forma_quimica` opcional (la sal: "potásico", "maleato") |
 | `lote` | Medicamento, número de lote, vencimiento, fecha de ingreso, `cantidad_actual`, `costo_unitario`, ubicación; `UNIQUE(medicamento_id, numero_lote)` |
 | `movimiento_stock` | Lote, tipo (ingreso, venta, ajuste, baja por vencimiento), cantidad con signo, fecha y hora, motivo, referencia a venta o pedido |
 | `correccion_vencimiento` | Lote, fecha anterior, fecha nueva, motivo (obligatorio), fecha y hora. No se borra ni se modifica; el cambio en `lote` y el registro van en la misma transacción |
@@ -218,5 +219,7 @@ La estructura crece con el proyecto: no se crean carpetas vacías antes de neces
   4. Vencimiento con solo mes/año → último día del mes. Un lote es vendible solo si `fecha_vencimiento > hoy` (el día del vencimiento ya no se vende).
   5. La fecha de vencimiento de un lote se puede corregir, y cada corrección se registra (tabla `correccion_vencimiento`).
 - Pendientes de definir (sección 7 de `reglas_negocio.md`): recepción de lotes vencidos o próximos a vencer; baja de lotes vencidos (manual o propuesta por el sistema).
-- Próximo paso: commit de `CLAUDE.md` y `docs/reglas_negocio.md` (explicando `git add`, `commit`, `push`).
-- Ejercicio pendiente: tabla con 8–10 medicamentos reales (nombre comercial, principios activos, concentración, forma farmacéutica, contenido del envase, laboratorio, condición de venta), tomados del Vademécum de ANMAT, anotando los casos que pongan a prueba el diseño.
+- Commit y push de `CLAUDE.md` y `docs/reglas_negocio.md`: hechos.
+- Medicamentos de ejemplo: `docs/medicamentos_ejemplo.md`, 10 presentaciones tomadas de los listados mensuales "Autorizaciones VNM" de ANMAT (2023). Falta que la autora verifique en el buscador del VNM la condición de venta y la vigencia, y que decida las preguntas de diseño de ese documento (sal en el principio activo, concentración por volumen, unidad del contenido, certificado, formas farmacéuticas, UHE).
+- Decisiones de diseño D1–D8 registradas en `docs/decisiones_diseno.md` (la autora delegó la elección; tiene que poder explicarlas). Pendiente: valores exactos de condición de venta, según el VNM.
+- Próximo paso: DER (Etapa 1, paso 2).
